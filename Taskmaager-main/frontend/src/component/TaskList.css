@@ -1,0 +1,207 @@
+/* ---------- Layout ---------- */
+.tasklist-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- Page Heading ---------- */
+h1 {
+  margin-bottom: 20px;
+  font-size: 26px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ---------- Top Buttons ---------- */
+.tasklist-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.add-task-btn, 
+.delete-task-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  display: inline-block;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-task-btn {
+  background: #007bff;
+  color: white;
+}
+
+.add-task-btn:hover {
+  background: #0056b3;
+}
+
+.delete-task-btn {
+  background: #ef2d2d;
+  color: white;
+}
+
+.delete-task-btn:hover {
+  background: #ba0f0f;
+}
+
+/* ---------- Table Styles ---------- */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.task-table th {
+  background: #f0f4f8;
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* ALL CELLS STAY ON ONE LINE */
+.task-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-table tr:hover {
+  background: #f9fbfd;
+}
+
+/* EMAIL ALSO ONE LINE */
+.email-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+/* ---------- Edit Button ---------- */
+.task-table button {
+  padding: 6px 12px;
+  background: #ffc107;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.task-table button:hover {
+  background: #d39e00;
+}
+
+/* ---------- Modal Overlay ---------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---------- Card Style Form Container ---------- */
+.modal-container {
+  background: white;
+  padding: 30px;
+  width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Form Groups ---------- */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+/* ---------- Modal Buttons ---------- */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-task-btn,
+.modal-actions button:first-child {
+  background: #28a745;
+  color: white;
+}
+
+.modal-actions button:first-child:hover {
+  background: #1e7e34;
+}
+
+.cancel-btn,
+.modal-actions button:last-child {
+  background: #6c757d;
+  color: white;
+}
+
+.modal-actions button:last-child:hover {
+  background: #545b62;
+}
+
+/* ---------- Status Toggle ---------- */
+.status-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+.status-btn.pending {
+  background: #ffc107;
+  color: #333;
+}
+
+.status-btn.finished {
+  background: #28a745;
+  color: white;
+}

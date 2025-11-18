@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f6f9;
+  padding-top: 70px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(15, 15, 15, 0.06);
+  border-bottom: 1px solid #e0e0e0;
+  z-index: 1000;
+}
+
+/* ---------- Nav Links ---------- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px; /* modern spacing between links */
+}
+
+/* Container for right-side actions (sign out, profile, etc) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0; /* prevent flex children from overflowing */
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  color: #444444;
+  cursor: pointer;
+  text-decoration: none;
+  margin-right: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 160ms ease, background-color 180ms ease, transform 160ms ease;
+  position: relative;
+}
+
+.nav-link:last-child {
+  margin-right: 0;
+}
+
+.nav-link.active {
+  font-weight: 600;
+  color: #7f57ff;
+}
+
+.nav-link:hover {
+  color: #5a3fd0;
+  background: rgba(127,87,255,0.06);
+}
+
+.nav-link::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #7f57ff;
+  width: 100%;
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Sign Out Button ---------- */
+.signout-button {
+  background-color: #7f57ff;
+  color: #fff;
+  border: none;
+  padding: 4px 10px; /* compact */
+  min-width: 120px; /* make it visible but not full-width */
+  max-width: 220px; /* keep a cap so it doesn't grow too much */
+  width: auto;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px; /* slightly more rounded for modern look */
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+  box-shadow: 0 6px 18px rgba(127,87,255,0.12);
+}
+
+.signout-button:hover {
+  background-color: #5a3fd0;
+  box-shadow: 0 10px 24px rgba(90,63,208,0.12);
+  transform: translateY(-1px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 10px 20px;
+  }
+
+  .nav-links {
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-link {
+    margin-right: 0;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+  }
+
+  .signout-button {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+    min-width: unset;
+    height: 40px;
+    border-radius: 8px;
+  }
+}
